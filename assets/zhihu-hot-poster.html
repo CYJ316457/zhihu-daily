@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>知乎热榜 · 今日精选</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #71808d;
+      --blue: #1772f6;
+      --paper: #f7f8fa;
+      --line: #e9edf1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; min-height: 100%; background: var(--paper); }
+
+    body {
+      width: 1080px;
+      margin: 0 auto;
+      padding: 48px 0 40px;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .poster {
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #edf0f3;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 18px 60px rgba(27, 45, 64, .08);
+    }
+
+    .masthead {
+      position: relative;
+      padding: 54px 64px 42px;
+      overflow: hidden;
+      color: #fff;
+      background: linear-gradient(120deg, #155bd8 0%, #1772f6 58%, #4d9cff 100%);
+    }
+
+    .masthead::after {
+      position: absolute;
+      right: -54px;
+      bottom: -150px;
+      width: 410px;
+      height: 410px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(255,255,255,.045), 0 0 0 86px rgba(255,255,255,.035);
+      content: "";
+    }
+
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: rgba(255,255,255,.83);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+
+    .eyebrow-mark { width: 8px; height: 8px; border-radius: 50%; background: #b9e4ff; }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      line-height: 1.16;
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 1;
+      margin: 16px 0 0;
+      color: rgba(255,255,255,.86);
+      font-size: 19px;
+      letter-spacing: .04em;
+    }
+
+    .meta-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.25);
+      color: rgba(255,255,255,.82);
+      font-size: 15px;
+    }
+
+    .count-pill {
+      padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .list { padding: 22px 64px 30px; }
+
+    .item {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 20px;
+      padding: 25px 0 24px;
+      border-bottom: 1px solid var(--line);
+      break-inside: avoid;
+    }
+
+    .item:last-child { border-bottom: 0; }
+
+    .rank {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 2px;
+      color: #9aa6b2;
+      font-size: 25px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item:nth-child(-n+3) .rank { color: var(--blue); }
+
+    .item-content { min-width: 0; }
+
+    .title {
+      margin: 0;
+      color: #1c2732;
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .summary {
+      margin: 9px 0 0;
+      color: #667481;
+      font-size: 15px;
+      line-height: 1.75;
+      overflow-wrap: anywhere;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      margin-top: 12px;
+      color: #87939e;
+      font-size: 13px;
+    }
+
+    .heat { color: #e87843; font-weight: 700; }
+    .source-link { color: var(--blue); text-decoration: none; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 19px 64px 24px;
+      border-top: 1px solid var(--line);
+      color: #9aa4ad;
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    @media print {
+      html, body { width: 1080px; margin: 0; background: #fff; }
+      body { padding: 0; }
+      .poster { border: 0; border-radius: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <header class="masthead">
+      <div class="eyebrow"><span class="eyebrow-mark"></span>知乎 · DAILY PULSE</div>
+      <h1>知乎热榜</h1>
+      <p class="subtitle">今天，大家都在关注什么</p>
+      <div class="meta-row">
+        <span id="captured-at">抓取时间：—</span>
+        <span class="count-pill" id="item-count">TOP 10</span>
+      </div>
+    </header>
+    <section class="list" id="hot-list" aria-label="知乎热榜"></section>
+    <footer class="footer">
+      <span>内容来自知乎公开热榜</span>
+      <span>知乎 · HOT LIST</span>
+    </footer>
+  </main>
+
+  <script type="application/json" id="hot-data">{"capturedAt":"YYYY-MM-DD HH:mm","items":[]}</script>
+  <script>
+    (() => {
+      const dataNode = document.getElementById("hot-data");
+      const list = document.getElementById("hot-list");
+      const data = JSON.parse(dataNode.textContent);
+      const items = Array.isArray(data.items) ? data.items.slice(0, 10) : [];
+
+      document.getElementById("captured-at").textContent = `抓取时间：${data.capturedAt || "—"}`;
+      document.getElementById("item-count").textContent = `TOP ${String(items.length).padStart(2, "0")}`;
+
+      for (const item of items) {
+        const row = document.createElement("article");
+        row.className = "item";
+
+        const rank = document.createElement("div");
+        rank.className = "rank";
+        rank.textContent = String(item.rank ?? "").padStart(2, "0");
+
+        const content = document.createElement("div");
+        content.className = "item-content";
+
+        const title = document.createElement("h2");
+        title.className = "title";
+        title.textContent = item.title || "（无标题）";
+        content.append(title);
+
+        if (item.summary) {
+          const summary = document.createElement("p");
+          summary.className = "summary";
+          summary.textContent = item.summary;
+          content.append(summary);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "item-meta";
+        if (item.heat) {
+          const heat = document.createElement("span");
+          heat.className = "heat";
+          heat.textContent = `热度 ${item.heat}`;
+          meta.append(heat);
+        }
+        if (item.url) {
+          const link = document.createElement("a");
+          link.className = "source-link";
+          link.href = item.url;
+          link.textContent = "查看原文 ↗";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          meta.append(link);
+        }
+        if (meta.childElementCount) content.append(meta);
+
+        row.append(rank, content);
+        list.append(row);
+      }
+
+      if (!items.length) {
+        const message = document.createElement("p");
+        message.className = "summary";
+        message.textContent = "暂无可展示的热榜数据。";
+        list.append(message);
+      }
+    })();
+  </script>
+</body>
+</html>
